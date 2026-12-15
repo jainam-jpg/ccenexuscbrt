@@ -420,6 +420,131 @@
     box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
   }
 
+  /* Exported access gate: isolated styling so the exam workspace stays unchanged. */
+  #device-lock-gate {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(14,116,144,0.16), transparent 34%),
+      radial-gradient(circle at 88% 82%, rgba(27,101,114,0.14), transparent 32%),
+      linear-gradient(135deg, #eaf2f5 0%, #f7fafc 52%, #e8f0f3 100%);
+  }
+  #device-lock-gate .lock-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 510px;
+    padding: clamp(22px, 5vw, 34px);
+    border: 1px solid #c9dce2;
+    border-top: 5px solid var(--cbrt-teal);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 24px 70px rgba(16,42,48,0.18);
+  }
+  .lock-access-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .lock-access-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(145deg, #1b6572, #102a30);
+    box-shadow: 0 8px 18px rgba(16,42,48,0.2);
+    font-size: 1.55rem;
+  }
+  .lock-access-kicker {
+    color: #0e7490;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1.35px;
+    text-transform: uppercase;
+  }
+  .lock-access-copy { min-width: 0; }
+  .lock-access-copy .cbrt-heading { margin-top: 3px; }
+  .lock-intro {
+    color: #526575;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    margin-top: 5px;
+  }
+  #device-lock-gate .device-id-box {
+    margin: 18px 0;
+    padding: 17px 15px 14px;
+    border: 1px solid #b7d9e4;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f0faff, #e7f4f7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  #device-lock-gate .device-id-code {
+    margin-top: 6px;
+    color: #102a30;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    letter-spacing: 2.2px;
+  }
+  .lock-id-caption {
+    color: #55717c;
+    font-size: 0.76rem;
+    margin-top: 5px;
+  }
+  .lock-whatsapp-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 13px;
+    padding: 11px 14px;
+    color: #fff;
+    background: #15803d;
+    border: 1px solid #166534;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .lock-whatsapp-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+  .lock-password-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #344b57;
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+  .lock-password-row { display: flex; gap: 8px; }
+  #lock-password-input {
+    min-width: 0;
+    min-height: 48px;
+    flex: 1;
+    border-radius: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+  #lock-unlock-btn {
+    min-width: 104px;
+    border-radius: 9px;
+  }
+  .lock-policy-note {
+    color: #71808b;
+    font-size: 0.73rem;
+    line-height: 1.5;
+    margin-top: 9px;
+    text-align: center;
+  }
+  #device-lock-gate .lock-error-msg,
+  #device-lock-gate .lock-cooldown-msg { border-radius: 9px; }
+
   @media (max-width: 600px) {
     .topbar { padding: 8px 10px; }
     .container { padding: 0 8px 32px; margin-top: 10px; }
@@ -433,30 +558,34 @@
 <!-- ==================== 0. EXPORTED DEVICE LOCK GATE ==================== -->
 <div id="device-lock-gate" class="hidden">
   <div class="card lock-card">
-    <div style="text-align:center;">
-      <span class="badge b-info">PAID ACCESS REQUIRED</span>
-      <h1 class="cbrt-heading" style="margin-top:8px;">CCE Nexus CBRT</h1>
-      <p style="color:var(--ink-soft); font-size:0.88rem; margin-top:6px;">
-        Contact on <strong>8156059775</strong>, do payment, and share your ID below to get your password.
-      </p>
-    </div>
-
-    <div class="device-id-box">
-      <div style="font-size:0.74rem; font-weight:800; color:#075985; text-transform:uppercase;">Your Unique Device ID</div>
-      <div class="device-id-code" id="lock-device-id">F-000000</div>
-    </div>
-
-    <div>
-      <label style="font-size:0.8rem; font-weight:800; color:var(--ink-soft); display:block; margin-bottom:6px;">
-        Enter Unlock Password
-      </label>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <input type="text" id="lock-password-input" inputmode="numeric" placeholder="Enter your password" style="flex:1; min-width:160px;" onkeydown="if(event.key==='Enter') submitDeviceUnlock()">
-        <button class="btn btn-primary" id="lock-unlock-btn" onclick="submitDeviceUnlock()">Unlock</button>
+    <div class="lock-access-mark">
+      <div class="lock-access-icon">🔐</div>
+      <div class="lock-access-copy">
+        <div class="lock-access-kicker">Secure paid access</div>
+        <h1 class="cbrt-heading">CCE Nexus CBRT</h1>
+        <p class="lock-intro">Complete your payment, then send your unique ID on WhatsApp to receive your personal unlock password.</p>
       </div>
     </div>
 
-    <div id="lock-feedback-area"></div>
+    <div class="device-id-box">
+      <div style="font-size:0.72rem; font-weight:900; color:#075985; text-transform:uppercase; letter-spacing:0.8px;">Your Unique Device ID</div>
+      <div class="device-id-code" id="lock-device-id">F-0000000000</div>
+      <div class="lock-id-caption">Keep this ID safe. It is used to generate your individual password.</div>
+      <button type="button" class="lock-whatsapp-btn" onclick="shareDeviceIdOnWhatsApp()">
+        <span>●</span> Pay &amp; Share ID on WhatsApp · 8156059775
+      </button>
+    </div>
+
+    <div>
+      <label class="lock-password-label" for="lock-password-input">Enter Your Unlock Password</label>
+      <div class="lock-password-row">
+        <input type="text" id="lock-password-input" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Enter the password received" onkeydown="if(event.key==='Enter') submitDeviceUnlock()">
+        <button class="btn btn-primary" id="lock-unlock-btn" onclick="submitDeviceUnlock()">Unlock</button>
+      </div>
+      <p class="lock-policy-note">You get 5 password attempts. After 5 incorrect entries, access is paused for 2 minutes. Password is requested again whenever this HTML file is opened.</p>
+    </div>
+
+    <div id="lock-feedback-area" aria-live="polite"></div>
   </div>
 </div>
 
@@ -515,7 +644,7 @@
 
     <div class="header-actions">
       <button class="top-pill-btn" onclick="toggleFullScreenAny()" title="Hide browser bar">⛶ Full Screen</button>
-      <button class="top-pill-btn" onclick="bakeAndDownloadHTML()" title="Embed deduplicated questions permanently into a downloadable HTML file">📌 Bake / Merge Permanently</button>
+      
       <span id="user-pill" class="user-chip">👤 jainam</span>
       <button class="top-danger-btn" onclick="switchAccount()">Switch</button>
     </div>
@@ -47299,10 +47428,10 @@ const BAKED_FINGERPRINTS = ["gujarati||'સૂર્ય' શબ્દનો સ�
 
 // Exported lock configuration (automatically enabled inside downloaded baked HTML)
 const EXPORTED_LOCK_ENABLED = true;
-const EXPORTED_DEVICE_ID_KEY = "CCE_NEXUS_LOCKED_DEVICE_ID_V1";
-const EXPORTED_USED_IDS_KEY = "CCE_NEXUS_USED_DEVICE_IDS_V1";
-const EXPORTED_FAIL_COUNT_KEY = "CCE_NEXUS_LOCK_FAILS_V1";
-const EXPORTED_COOLDOWN_UNTIL_KEY = "CCE_NEXUS_LOCK_COOLDOWN_UNTIL_V1";
+const EXPORTED_DEVICE_ID_KEY = "CCE_NEXUS_LOCKED_DEVICE_ID_V2";
+const EXPORTED_USED_IDS_KEY = "CCE_NEXUS_USED_DEVICE_IDS_V2";
+const EXPORTED_FAIL_COUNT_KEY = "CCE_NEXUS_LOCK_FAILS_V2";
+const EXPORTED_COOLDOWN_UNTIL_KEY = "CCE_NEXUS_LOCK_COOLDOWN_UNTIL_V2";
 
 // Standard CCE Full Mock: 2 hours (120 mins), 150 Qs (+1 / -0.25)
 const FULL_MOCK_COUNTS = {
@@ -47337,28 +47466,41 @@ let selectedBankIds = new Set();
 let builderTopicState = {};
 
 // ==================== EXPORTED DEVICE LOCK LOGIC ====================
-function _decodeSecretOffset() {
-  const parts = ["86", "34"];
-  return Number(parts[1] + parts[0]);
-}
-
-function _computeKeyFromDigits(sixDigits) {
-  const m = 3 + 2;
-  return (sixDigits * m) + _decodeSecretOffset();
+// The rule table is lightly encoded to keep the plain-text formulas out of casual view.
+// This is obfuscation only: a fully client-side HTML file cannot provide server-grade secrecy.
+let _unlockRuleCache = null;
+function _readUnlockRule(lastDigit) {
+  if (!_unlockRuleCache) {
+    const packed = "dce6d1dc2163625eb99df1d55e0c1f6b55aeeafbc73b117a6921b594e1d237717448b3aa8eeca83e0d7f4bbcf8f8f1cd240d6033a78af1c0c5470d7a4ba69ffdba28030b7942ce8be3d93811703d51b881f6cb551d645cb0a98984da31076f50dc96edeac32b040f43ae91e4d95b2c0b7b46a89afcb52900067e43cd82e3c13c10755823e6";
+    let unpacked = "";
+    for (let i = 0; i < packed.length; i += 2) {
+      const byteValue = parseInt(packed.slice(i, i + 2), 16);
+      const mask = (0xA7 + ((i / 2) * 29)) & 0xFF;
+      unpacked += String.fromCharCode(byteValue ^ mask);
+    }
+    _unlockRuleCache = JSON.parse(unpacked);
+  }
+  return _unlockRuleCache[String(lastDigit)] || null;
 }
 
 function computeExpectedPasswordForDeviceId(deviceId) {
-  const m = String(deviceId || "").trim().match(/^F-(\d{6})$/i);
-  if (!m) return null;
-  const sixDigits = parseInt(m[1], 10);
-  return _computeKeyFromDigits(sixDigits);
+  const match = String(deviceId || "").trim().match(/^F-(\d{10})$/i);
+  if (!match) return null;
+
+  const tenDigits = match[1];
+  const lastDigit = Number(tenDigits.charAt(9));
+  const rule = _readUnlockRule(lastDigit);
+  if (!rule) return null;
+
+  // BigInt keeps the result exact for every 10-digit ID and every rule.
+  return (BigInt(tenDigits) * BigInt(rule[0]) + BigInt(rule[1])).toString();
 }
 
 function _loadUsedDeviceIds() {
   try {
     const raw = localStorage.getItem(EXPORTED_USED_IDS_KEY);
     const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
+    return Array.isArray(arr) ? arr.filter(id => /^F-\d{10}$/.test(String(id))) : [];
   } catch (_) {
     return [];
   }
@@ -47366,90 +47508,98 @@ function _loadUsedDeviceIds() {
 
 function _saveUsedDeviceIds(list) {
   try {
-    localStorage.setItem(EXPORTED_USED_IDS_KEY, JSON.stringify(list.slice(-5000)));
+    // Keep the complete local registry rather than trimming old IDs.
+    localStorage.setItem(EXPORTED_USED_IDS_KEY, JSON.stringify([...new Set(list)]));
   } catch (_) {}
 }
 
-function _secureRandomSixDigits() {
-  if (window.crypto && window.crypto.getRandomValues) {
-    const buf = new Uint32Array(1);
-    const maxUnbiased = Math.floor(0x100000000 / 1000000) * 1000000;
-    let val = 0;
+function _secureRandomTenDigitNumber() {
+  if (window.crypto && window.crypto.getRandomValues && typeof BigInt === "function") {
+    const buf = new Uint32Array(2);
+    const range = 9000000000n;
+    const max64 = 1n << 64n;
+    const unbiasedLimit = max64 - (max64 % range);
+    let value = 0n;
     do {
       window.crypto.getRandomValues(buf);
-      val = buf[0];
-    } while (val >= maxUnbiased);
-    return val % 1000000;
+      value = (BigInt(buf[0]) << 32n) | BigInt(buf[1]);
+    } while (value >= unbiasedLimit);
+    return Number(1000000000n + (value % range));
   }
-  return Math.floor(Math.random() * 1000000);
+  return 1000000000 + Math.floor(Math.random() * 9000000000);
 }
 
 function getOrCreateUniqueDeviceId() {
   try {
     const existing = localStorage.getItem(EXPORTED_DEVICE_ID_KEY);
-    if (existing && /^F-\d{6}$/.test(existing)) {
-      return existing;
-    }
+    if (existing && /^F-\d{10}$/.test(existing)) return existing;
   } catch (_) {}
 
   const usedList = _loadUsedDeviceIds();
   const usedSet = new Set(usedList);
   let code = "";
 
-  for (let attempt = 0; attempt < 2000; attempt++) {
-    const num = _secureRandomSixDigits();
-    const candidate = "F-" + String(num).padStart(6, "0");
+  // Randomly select a 10-digit code; reject any ID already issued in this browser.
+  for (let attempt = 0; attempt < 10000; attempt++) {
+    const candidate = "F-" + String(_secureRandomTenDigitNumber()).padStart(10, "0");
     if (!usedSet.has(candidate)) {
       code = candidate;
-      usedList.push(candidate);
-      _saveUsedDeviceIds(usedList);
       break;
     }
   }
 
+  // Deterministic collision-free local fallback (only reached in an extraordinarily rare case).
   if (!code) {
-    const fallbackNum = (Date.now() % 900000) + 100000;
-    code = "F-" + String(fallbackNum).padStart(6, "0");
-    usedList.push(code);
-    _saveUsedDeviceIds(usedList);
+    const usedNumbers = new Set([...usedSet].map(id => Number(String(id).slice(2))));
+    let nextNumber = 1000000000;
+    while (nextNumber <= 9999999999 && usedNumbers.has(nextNumber)) nextNumber++;
+    if (nextNumber > 9999999999) throw new Error("No unused 10-digit device IDs remain.");
+    code = "F-" + String(nextNumber);
   }
 
-  try {
-    localStorage.setItem(EXPORTED_DEVICE_ID_KEY, code);
-  } catch (_) {}
+  usedList.push(code);
+  _saveUsedDeviceIds(usedList);
+  try { localStorage.setItem(EXPORTED_DEVICE_ID_KEY, code); } catch (_) {}
   return code;
+}
+
+function shareDeviceIdOnWhatsApp() {
+  const devId = getOrCreateUniqueDeviceId();
+  const message = `Hello, I have completed the payment for CCE Nexus CBRT. My Unique Device ID is ${devId}. Please send me my unlock password.`;
+  const url = "https://wa.me/918156059775?text=" + encodeURIComponent(message);
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function renderLockCooldownIfActive() {
   const fb = document.getElementById("lock-feedback-area");
   const btn = document.getElementById("lock-unlock-btn");
   const inp = document.getElementById("lock-password-input");
-  if (!fb || !btn || !inp) return;
+  if (!fb || !btn || !inp) return false;
 
   let until = 0;
   try { until = parseInt(localStorage.getItem(EXPORTED_COOLDOWN_UNTIL_KEY) || "0", 10) || 0; } catch (_) {}
-  const now = Date.now();
-  const remainingSecs = Math.ceil((until - now) / 1000);
+  const remainingSecs = Math.ceil((until - Date.now()) / 1000);
 
   if (remainingSecs > 0) {
     btn.disabled = true;
     inp.disabled = true;
-    fb.innerHTML = `<div class="lock-cooldown-msg">Too many wrong attempts (5/5). Cooldown timer: ${remainingSecs}s left</div>`;
+    const mins = String(Math.floor(remainingSecs / 60)).padStart(2, "0");
+    const secs = String(remainingSecs % 60).padStart(2, "0");
+    fb.innerHTML = `<div class="lock-cooldown-msg">Too many incorrect attempts. Try again in ${mins}:${secs}.</div>`;
     if (!lockCooldownInterval) {
-      lockCooldownInterval = setInterval(() => {
-        renderLockCooldownIfActive();
-      }, 500);
+      lockCooldownInterval = setInterval(renderLockCooldownIfActive, 500);
     }
     return true;
-  } else {
-    if (lockCooldownInterval) {
-      clearInterval(lockCooldownInterval);
-      lockCooldownInterval = null;
-    }
-    btn.disabled = false;
-    inp.disabled = false;
-    return false;
   }
+
+  if (lockCooldownInterval) {
+    clearInterval(lockCooldownInterval);
+    lockCooldownInterval = null;
+  }
+  btn.disabled = false;
+  inp.disabled = false;
+  if (fb.querySelector(".lock-cooldown-msg")) fb.innerHTML = "";
+  return false;
 }
 
 async function ensureDefaultJainamProfile() {
@@ -47488,14 +47638,14 @@ async function submitDeviceUnlock() {
   const fb = document.getElementById("lock-feedback-area");
   const typed = String(inp?.value || "").trim();
 
-  if (typed === String(expectedPass)) {
+  if (typed && typed === String(expectedPass)) {
     try {
       localStorage.removeItem(EXPORTED_FAIL_COUNT_KEY);
       localStorage.removeItem(EXPORTED_COOLDOWN_UNTIL_KEY);
     } catch (_) {}
     document.getElementById("device-lock-gate").classList.add("hidden");
     await bootWorkspaceApp({ forceJainamDefault: true });
-    notify("✅ Unlocked! Default profile: Jainam");
+    notify("✅ Access granted! Welcome to CCE Nexus CBRT.");
     return;
   }
 
@@ -47504,7 +47654,7 @@ async function submitDeviceUnlock() {
   fails += 1;
 
   if (fails >= 5) {
-    const cooldownUntil = Date.now() + 60 * 1000;
+    const cooldownUntil = Date.now() + 2 * 60 * 1000;
     try {
       localStorage.setItem(EXPORTED_FAIL_COUNT_KEY, "0");
       localStorage.setItem(EXPORTED_COOLDOWN_UNTIL_KEY, String(cooldownUntil));
@@ -47514,8 +47664,10 @@ async function submitDeviceUnlock() {
   } else {
     try { localStorage.setItem(EXPORTED_FAIL_COUNT_KEY, String(fails)); } catch (_) {}
     if (fb) {
-      fb.innerHTML = `<div class="lock-error-msg">Password is wrong (${fails}/5 tries used)</div>`;
+      const left = 5 - fails;
+      fb.innerHTML = `<div class="lock-error-msg">Incorrect password. ${left} attempt${left === 1 ? "" : "s"} remaining.</div>`;
     }
+    if (inp) inp.select();
   }
 }
 
@@ -47699,6 +47851,10 @@ function bakeAndDownloadHTML() {
   const parser = new DOMParser();
   const clonedDoc = parser.parseFromString("<!DOCTYPE html>\n" + document.documentElement.outerHTML, "text/html");
 
+  // Keep Bake / Merge available only in the main editor, not in exported copies
+  const clonedBakeButton = clonedDoc.querySelector('button[onclick="bakeAndDownloadHTML()"]');
+  if (clonedBakeButton) clonedBakeButton.remove();
+
   // Move the Remaining Questions stock card into the Custom Test slot and strip Recent Imports from it
   const clonedStockCard = clonedDoc.getElementById("live-stock-card");
   const clonedRecentImports = clonedDoc.getElementById("recent-imports-section");
@@ -47743,7 +47899,7 @@ function bakeAndDownloadHTML() {
   a.href = URL.createObjectURL(blob);
   a.download = `CCE_Nexus_CBRT_Locked_${merged.length}Qs.html`;
   a.click();
-  notify(`📌 Exported locked HTML with ${merged.length} merged Qs & Remaining Questions table!`);
+  notify(`📌 Exported password-protected HTML with ${merged.length} merged Qs & Remaining Questions table!`);
 }
 
 function seedBakedBankIfEmpty(p) {
