@@ -496,25 +496,6 @@
     font-size: 0.76rem;
     margin-top: 5px;
   }
-  .lock-whatsapp-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 13px;
-    padding: 11px 14px;
-    color: #fff;
-    background: #15803d;
-    border: 1px solid #166534;
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 0.86rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
-  .lock-whatsapp-btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
   .lock-password-label {
     display: block;
     margin-bottom: 7px;
@@ -563,17 +544,17 @@
       <div class="lock-access-copy">
         <div class="lock-access-kicker">Secure paid access</div>
         <h1 class="cbrt-heading">CCE Nexus CBRT</h1>
-        <p class="lock-intro">Complete your payment, then send your unique ID on WhatsApp to receive your personal unlock password.</p>
+        <p class="lock-intro">
+          Message us on Telegram to get the payment QR code. Pay using the QR code, then share your Unique Device ID with us to receive your unlock password.
+          <span lang="gu" style="display:block; margin-top:6px;">પેમેન્ટ માટે QR કોડ મેળવવા Telegram પર અમને મેસેજ કરો. QR કોડ દ્વારા પેમેન્ટ કરો, પછી તમારો Unique Device ID અમને મોકલો અને અનલોક પાસવર્ડ મેળવો.</span>
+        </p>
       </div>
     </div>
 
     <div class="device-id-box">
       <div style="font-size:0.72rem; font-weight:900; color:#075985; text-transform:uppercase; letter-spacing:0.8px;">Your Unique Device ID</div>
       <div class="device-id-code" id="lock-device-id">F-0000000000</div>
-      <div class="lock-id-caption">Keep this ID safe. It is used to generate your individual password.</div>
-      <button type="button" class="lock-whatsapp-btn" onclick="shareDeviceIdOnWhatsApp()">
-        <span>●</span> Pay &amp; Share ID on WhatsApp · 8156059775
-      </button>
+      <div class="lock-id-caption">Keep this ID safe. Share it with us on Telegram after payment.<br><span lang="gu">આ ID સાચવી રાખો. પેમેન્ટ કર્યા પછી Telegram પર અમને મોકલો.</span></div>
     </div>
 
     <div>
@@ -47561,13 +47542,6 @@ function getOrCreateUniqueDeviceId() {
   _saveUsedDeviceIds(usedList);
   try { localStorage.setItem(EXPORTED_DEVICE_ID_KEY, code); } catch (_) {}
   return code;
-}
-
-function shareDeviceIdOnWhatsApp() {
-  const devId = getOrCreateUniqueDeviceId();
-  const message = `Hello, I have completed the payment for CCE Nexus CBRT. My Unique Device ID is ${devId}. Please send me my unlock password.`;
-  const url = "https://wa.me/918156059775?text=" + encodeURIComponent(message);
-  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function renderLockCooldownIfActive() {
